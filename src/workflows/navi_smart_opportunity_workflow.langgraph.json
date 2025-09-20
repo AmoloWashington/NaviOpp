@@ -1,0 +1,45 @@
+{
+  "name": "NaviSmart Opportunity Search",
+  "description": "Natural language to structured opportunity search with retrieval and ranking.",
+  "dependencies": [
+    "langgraph",
+    "pydantic",
+    "httpx",
+    "beautifulsoup4",
+    "openai",
+    "langchain-core",
+    "./src"
+  ],
+  "graphs": {
+    "navi_smart_opportunity_workflow": "src/workflows/graph.py:graph",
+    "navi_smart_agent_chat": "src/workflows/graph.py:agent_graph"
+  },
+  "nodes": [
+    {"id": "parse_input", "label": "Parse Input", "type": "function"},
+    {"id": "retrieve", "label": "Retrieve", "type": "function"},
+    {"id": "normalize_and_rank", "label": "Normalize & Rank", "type": "function"}
+  ],
+  "edges": [
+    {"source": "__start__", "target": "parse_input"},
+    {"source": "parse_input", "target": "retrieve"},
+    {"source": "retrieve", "target": "normalize_and_rank"},
+    {"source": "normalize_and_rank", "target": "__end__"}
+  ],
+  "env": "../../.env",
+  "io": {
+    "input": {
+      "query": "string",
+      "params": {
+        "location": "string|null",
+        "sector": "string|null",
+        "typeOfOpportunity": "string|null",
+        "budget": "number|null",
+        "max_results": "number"
+      }
+    },
+    "output": {
+      "results": "Opportunity[]",
+      "cards": "Card[]"
+    }
+  }
+}
