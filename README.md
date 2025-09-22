@@ -98,7 +98,7 @@ langgraph dev
 
 B) Explicit path
 ```
-langgraph dev --module src.workflows.graph:graph
+langgraph dev --config src/workflows/navi_smart_opportunity_workflow.langgraph.json
 ```
 - This tells LangGraph UI exactly which module:variable to load.
 
