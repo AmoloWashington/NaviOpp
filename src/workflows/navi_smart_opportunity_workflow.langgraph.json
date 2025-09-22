@@ -12,7 +12,8 @@
   ],
   "graphs": {
     "navi_smart_opportunity_workflow": "src/workflows/graph.py:graph",
-    "navi_smart_agent_chat": "src/workflows/graph.py:agent_graph"
+    "navi_smart_agent_chat": "src/workflows/graph.py:agent_graph",
+    "navi_smart_react_agent": "src/workflows/agent.py:ui_agent_graph"
   },
   "nodes": [
     {"id": "parse_input", "label": "Parse Input", "type": "function"},
